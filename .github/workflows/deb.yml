@@ -18,8 +18,8 @@ jobs:
       matrix:
         pg: [18, 17, 16, 15, 14, 13]
         os:
-          - { arch: amd64, runner: ubuntu-22.04 }
-          - { arch: arm64, runner: ubuntu-22.04-arm }
+          - { arch: amd64, runner: depot-ubuntu-22.04-16 }
+          - { arch: arm64, runner: depot-ubuntu-22.04-arm-16 }
     steps:
       - name: Install PGDG Repository
         run: |
@@ -91,7 +91,7 @@ jobs:
   release:
     name: 🚀 Upload to Release
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04-16
     steps:
       - name: Download All .deb Artifacts
         uses: actions/download-artifact@v4
